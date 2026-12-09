@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prototype indépendant d'écran météo et enneigement pour La Rosière.">
+<meta name="robots" content="noindex,nofollow">
+<title>La Rosière — Météo & enneigement</title>
+<link rel="stylesheet" href="./assets/larosiere-demo.css?v=1">
+<style>html,body{margin:0;width:100%;height:100%;background:#ebedef;font-family:Arial,Helvetica,sans-serif}</style>
+<style id="larosiere-news-critical">
+/* Critical styles inline: the header stays usable even with a cached stylesheet. */
+#larosiereDemo .vd-top{display:flex;align-items:center;gap:clamp(10px,1.4vw,24px);min-width:0;overflow:hidden}
+#larosiereDemo .vd-logo,#larosiereDemo .vd-clock{flex-shrink:0}
+#larosiereDemo .vd-news{display:flex;align-items:center;flex:1 1 0;min-width:0;max-width:100%;overflow:hidden;gap:12px;align-self:stretch;color:#242424;text-decoration:none}
+#larosiereDemo .vd-news-label{flex:none;color:#B40067;font-size:clamp(12px,1vw,16px);font-weight:900;white-space:nowrap;border-right:2px solid #d5dadd;padding-right:12px}
+#larosiereDemo .vd-news-viewport{display:block;flex:1 1 0;min-width:0;overflow:hidden;position:relative;white-space:nowrap}
+#larosiereDemo .vd-news-track{display:flex;align-items:center;width:max-content;white-space:nowrap;animation:vd-news-inline-scroll var(--news-duration,35s) linear infinite}
+#larosiereDemo .vd-news-group{display:flex;align-items:center;flex:none;white-space:nowrap;font-size:clamp(16px,1.65vw,27px);font-weight:750;line-height:1.2}
+#larosiereDemo .vd-news-group>span{display:inline-flex;align-items:center;gap:25px;padding-right:25px}
+#larosiereDemo .vd-news-group>span::after{content:"";width:7px;height:7px;border-radius:50%;background:#B40067;flex:none}
+#larosiereDemo .vd-news:hover .vd-news-track,#larosiereDemo .vd-news:focus-within .vd-news-track{animation-play-state:paused}
+@keyframes vd-news-inline-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:900px){
+ #larosiereDemo .vd-top{flex-wrap:wrap;gap:8px 12px;padding:8px 12px}
+ #larosiereDemo .vd-news{order:3;flex:1 0 100%;min-height:34px;gap:8px;border-top:1px solid #d5dadd;padding-top:5px}
+ #larosiereDemo .vd-news-label{font-size:11px;padding-right:8px}
+ #larosiereDemo .vd-news-group{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ #larosiereDemo .vd-news-track{animation:none}
+ #larosiereDemo .vd-news-viewport{overflow-x:auto;mask-image:none}
+ #larosiereDemo .vd-news-group[aria-hidden="true"]{display:none}
+}
+
+/* Logo grand, aligné à gauche ; largeur naturelle pour libérer le bandeau. */
+#larosiereDemo .vd-top{border-bottom-color:#E6007E}
+#larosiereDemo .vd-logo{flex:0 0 auto;width:auto;height:100%;min-height:0;max-height:100%;padding:0;overflow:visible;justify-content:flex-start}
+#larosiereDemo .vd-logo img{display:block;width:auto;height:100%;max-width:clamp(150px,20vw,290px);max-height:100%;object-fit:contain;object-position:left center;transform:none}
+@media(min-width:901px){
+ #larosiereDemo{grid-template-rows:clamp(78px,11.5vh,110px) clamp(68px,11vh,96px) minmax(0,1fr) clamp(66px,10vh,90px) 20px}
+ #larosiereDemo .vd-top{padding:2px 12px 2px 12px;gap:7px}
+ #larosiereDemo .vd-news{gap:7px}
+ #larosiereDemo .vd-news-label{padding-right:7px}
+ #larosiereDemo .vd-news-viewport{mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 8px),transparent)}
+}
+@media(max-width:900px){
+ #larosiereDemo .vd-top{padding-left:12px}
+ #larosiereDemo .vd-logo{height:85px;max-height:none}
+ #larosiereDemo .vd-logo img{max-width:190px}
+}
+#larosiereDemo .vd-sector-head{background:#B40067}
+#larosiereDemo .vd-news-label{color:#B40067}
+#larosiereDemo .vd-news-group>span::after{background:#E6007E}
+#larosiereDemo .vd-clock{position:relative;padding-left:34px}
+#larosiereDemo .vd-lang{position:absolute;left:0;top:50%;transform:translateY(-50%);color:#B40067;text-decoration:none;font-size:12px;font-weight:900;border:1px solid #b9c9d6;border-radius:4px;padding:4px}
+#larosiereDemo .vd-sector-head h2{font-size:clamp(15px,1.9vw,34px)}
+</style>
+</head>
+<body>
+<noscript>Activez JavaScript pour consulter les données météo.</noscript>
+<script type="module" src="./assets/larosiere-demo.js?v=1"></script>
+</body>
+</html>
